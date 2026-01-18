@@ -1,0 +1,132 @@
+deck:
+  boards:
+    - name: Applications
+      order: 1
+      keys:
+        - icon:
+            src: /images/icons/chrome.svg
+            size: 20
+          label:
+            text: Chrome
+            location: bottom
+          action:
+            type: press
+            cmd: /usr/bin/google-chrome
+
+        - icon:
+            src: /images/icons/vscode.svg
+            size: 18
+          label:
+            text: VS Code
+            location: bottom
+          action:
+            type: press
+            cmd: /usr/bin/code
+
+        - icon:
+            src: /images/icons/terminal.svg
+            size: 22
+          label:
+            text: Terminal
+            location: center
+          action:
+            type: press
+            cmd: /usr/bin/alacritty
+
+        - label:
+            text: Settings
+            location: bottom
+          action:
+            type: navigation
+            board: 1
+
+    - name: System Monitoring
+      order: 2
+      keys:
+        - label:
+            text: CPU Usage
+            location: top
+          action:
+            type: event
+            cmd: cat /proc/loadavg
+            time: 5
+            output: true
+
+        - label:
+            text: Memory
+            location: top
+          action:
+            type: event
+            cmd: free -h | grep Mem
+            time: 10
+            output: true
+
+        - icon:
+            src: /images/icons/disk.svg
+            size: 16
+          label:
+            text: Disk Space
+            location: bottom
+          action:
+            type: event
+            cmd: df -h / | tail -1
+            time: 15
+            output: true
+
+        - label:
+            text: Back
+            location: center
+          action:
+            type: navigation
+            board: 0
+
+    - name: Media Controls
+      order: 3
+      keys:
+        - icon:
+            src: /images/icons/play.svg
+            size: 24
+          action:
+            type: press
+            cmd: playerctl play-pause
+
+        - icon:
+            src: /images/icons/next.svg
+            size: 20
+          action:
+            type: press
+            cmd: playerctl next
+
+        - icon:
+            src: /images/icons/prev.svg
+            size: 20
+          action:
+            type: press
+            cmd: playerctl previous
+
+        - icon:
+            src: /images/icons/volume-up.svg
+            size: 18
+          label:
+            text: Vol+
+            location: bottom
+          action:
+            type: press
+            cmd: pactl set-sink-volume @DEFAULT_SINK@ +5%
+
+        - icon:
+            src: /images/icons/volume-down.svg
+            size: 18
+          label:
+            text: Vol-
+            location: bottom
+          action:
+            type: press
+            cmd: pactl set-sink-volume @DEFAULT_SINK@ -5%
+
+        - label:
+            text: Home
+            location: center
+          action:
+            type: navigation
+            board: 0

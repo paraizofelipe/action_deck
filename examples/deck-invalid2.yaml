@@ -1,0 +1,11 @@
+deck:
+  boards:
+    - name: Test Board
+      order: 1
+      keys:
+        - label:
+            text: Invalid Type
+            location: middle
+          action:
+            type: invalid_type
+            cmd: /bin/echo test

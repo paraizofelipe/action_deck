@@ -1,0 +1,37 @@
+deck:
+  boards:
+    - name: Test Board
+      order: 1
+      keys:
+        - label:
+            text: Date
+            location: top
+          action:
+            type: event
+            cmd: date +%H:%M:%S
+            time: 2
+            output: true
+
+        - label:
+            text: Echo
+            location: center
+          action:
+            type: press
+            cmd: echo "Button pressed!"
+
+        - label:
+            text: Next
+            location: bottom
+          action:
+            type: navigation
+            board: 1
+
+    - name: Second Board
+      order: 2
+      keys:
+        - label:
+            text: Back
+            location: center
+          action:
+            type: navigation
+            board: 0

@@ -1,0 +1,116 @@
+deck:
+  boards:
+    - name: Testing Board
+      order: 1
+      keys:
+        # Key 0: Show current time (updates every 2 seconds)
+        - icon:
+            src: assets/icons/clock.svg
+            size: 32
+          label:
+            text: Time
+            location: bottom
+          action:
+            type: event
+            cmd: date +%H:%M:%S
+            time: 2
+            output: true
+
+        # Key 1: Show username
+        - icon:
+            src: assets/icons/user.svg
+            size: 32
+          label:
+            text: User
+            location: bottom
+          action:
+            type: event
+            cmd: whoami
+            time: 5
+            output: true
+
+        # Key 2: Execute echo command
+        - icon:
+            src: assets/icons/play.svg
+            size: 32
+          label:
+            text: Test
+            location: bottom
+          action:
+            type: press
+            cmd: echo "Key pressed!"
+
+        # Key 3: Navigate to second board
+        - icon:
+            src: assets/icons/arrow-right.svg
+            size: 32
+          label:
+            text: Next
+            location: bottom
+          action:
+            type: navigation
+            board: 1
+
+    - name: System Monitor
+      order: 2
+      keys:
+        # Key 0: Show uptime
+        - icon:
+            src: assets/icons/server.svg
+            size: 32
+          label:
+            text: Uptime
+            location: bottom
+          action:
+            type: event
+            cmd: uptime -p
+            time: 10
+            output: true
+
+        # Key 1: CPU info
+        - icon:
+            src: assets/icons/microchip.svg
+            size: 32
+          label:
+            text: CPU
+            location: bottom
+          action:
+            type: event
+            cmd: sh -c "cat /proc/loadavg | awk '{print $1}'"
+            time: 3
+            output: true
+
+        # Key 2: Memory usage
+        - icon:
+            src: assets/icons/memory.svg
+            size: 32
+          label:
+            text: Memory
+            location: bottom
+          action:
+            type: event
+            cmd: sh -c "free -h | grep Mem | awk '{print $3}'"
+            time: 5
+            output: true
+
+        # Key 3: Show current folder
+        - icon:
+            src: assets/icons/folder.svg
+            size: 32
+          label:
+            text: Folder
+            location: bottom
+          action:
+            type: press
+            cmd: pwd
+
+        # Key 4: Back to first board
+        - icon:
+            src: assets/icons/arrow-left.svg
+            size: 32
+          label:
+            text: Back
+            location: bottom
+          action:
+            type: navigation
+            board: 0

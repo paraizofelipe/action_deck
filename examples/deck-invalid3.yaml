@@ -1,0 +1,11 @@
+deck:
+  boards:
+    - name: Test Board
+      order: 1
+      keys:
+        - label:
+            text: Invalid Navigation
+            location: center
+          action:
+            type: navigation
+            board: 10
